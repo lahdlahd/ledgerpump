@@ -87,6 +87,7 @@ async function main(): Promise<void> {
     accountNumber,
     sequence,
     transport: transport as never,
+    rest: QORE_REST,
   });
   if (res.code !== 0) throw new Error(`IBC transfer failed: code ${res.code}`);
   console.log(`Sent: ${res.transactionHash}`);

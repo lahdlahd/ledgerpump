@@ -54,8 +54,10 @@ async function main(): Promise<void> {
   // 1. Batches and settlement receipts.
   const batches = await allBatches(client);
   const live = batches.filter((b) => b.status !== "rejected");
-  const rejected = batches.filter((b) => b.status === "rejected");
-  check(live.length > 0 && live.every((b) => isBatchFinal(b.status as BatchStatus)), `rollup batches finalised`, `${live.length} finalised, ${rejected.length} forged batch rejected`);
+  // The chain reuses a rejected batch's index, so the forged batch is kept on record
+  // in rollup/state/rejected-batches.json (its submit and challenge txs are in docs/TESTNET_LOG.md).
+  const forged = existsSync(root("rollup/state/rejected-batches.json")) ? json<unknown[]>("rollup/state/rejected-batches.json").length : 0;
+  check(live.length > 0 && live.every((b) => isBatchFinal(b.status as BatchStatus)), `rollup batches finalised`, `${live.length} finalised; ${forged} forged batch rejected and slashed on record`);
   for (const b of live) {
     const path = `rollup/receipts/batch-${b.batchIndex}.json`;
     if (!existsSync(root(path))) {

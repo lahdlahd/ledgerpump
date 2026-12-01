@@ -79,6 +79,19 @@ const verdict = {
 const chip = (k) => { const [c, t] = verdict[k] ?? ["neutral", k]; return `<span class="chip ${c}">${esc(t)}</span>`; };
 const naira = (kobo) => (kobo < 0 ? "−" : kobo > 0 ? "+" : "") + "₦" + Math.abs(kobo / 100).toLocaleString("en-NG", { maximumFractionDigits: 0 });
 
+// The operator signs data/public.json with QoreSign (secp256k1 + ML-DSA-87).
+// The browser checks the file's SHA-256 matches what was signed; `npm run verify`
+// (rollup/) also checks the hybrid signature against the key registered on chain.
+async function snapshotSignature() {
+  try {
+    const sig = await load("data/public.sig.json");
+    if (!sig) return "";
+    const bytes = await (await fetch("data/public.json", { cache: "no-store" })).arrayBuffer();
+    const hex = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
+    const ok = hex === sig.sha256;
+    return `<br>${ok ? "✓" : "✗"} snapshot ${ok ? "signed" : "DOES NOT MATCH signature"} by operator <span class="mono">${esc(sig.signer.slice(0, 10))}…</span> (ML-DSA-87 + secp256k1)`;
+  } catch { return ""; }
+}
 async function load(path) { try { const r = await fetch(path, { cache: "no-store" }); return r.ok ? r.json() : null; } catch { return null; } }
 
 (async () => {
@@ -89,7 +102,8 @@ async function load(path) { try { const r = await fetch(path, { cache: "no-store
 
   document.getElementById("chainline").innerHTML =
     `<span class="dot"></span>rollup <b>${esc(pub.rollup.id)}</b> · ${esc(pub.rollup.status)} · ${esc(pub.rollup.settlement)} · ${esc(pub.chainId)}<br>` +
-    `inbox ${pub.inbox.consumed}/${pub.inbox.head} batched · snapshot ${new Date(pub.generatedAt).toLocaleString()}`;
+    `inbox ${pub.inbox.consumed}/${pub.inbox.head} batched · snapshot ${new Date(pub.generatedAt).toLocaleString()}` +
+    (await snapshotSignature());
 
   const F = pub.findings;
   const verified = F.filter((f) => f.kind === "ok").length;

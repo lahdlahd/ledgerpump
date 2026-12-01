@@ -26,12 +26,16 @@
     "bad-batch": "tsx src/bad-batch.ts",
     "receipt": "tsx src/receipt.ts",
     "audit": "tsx src/audit.ts",
-    "evm-probe": "tsx src/evm-probe.ts"
+    "evm-probe": "tsx src/evm-probe.ts",
+    "verify": "tsx src/verify.ts",
+    "sign-snapshot": "tsx src/sign-snapshot.ts"
   },
   "dependencies": {
     "@cosmjs/proto-signing": "^0.39.0",
     "@qorechain/rdk": "^0.9.0",
-    "dotenv": "^16.4.5"
+    "dotenv": "^16.4.5",
+    "@qorechain/pqc": "^0.2.3",
+    "@qorechain/qoresign": "^0.2.0"
   },
   "devDependencies": {
     "@types/node": "^22.7.5",

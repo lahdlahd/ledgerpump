@@ -45,6 +45,20 @@ A proof over different figures, a forged signature, a leaf edited after signing,
 
 The full log of every transaction, with blocks and context, is in [docs/TESTNET_LOG.md](docs/TESTNET_LOG.md). Limits and threats are in [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md).
 
+**Verify it yourself (no keys needed):**
+```
+git clone https://github.com/lahdlahd/ledgerpump && cd ledgerpump/rollup && npm install
+npm run verify
+```
+It re-reads QoreChain testnet and checks:
+- every batch is finalised and every settlement receipt is valid;
+- every report leaf's ML-DSA-87 signature, re-verified with QoreChain's own `@qorechain/pqc`;
+- that PayoutGateV3's payment matches the encrypted report in rollup leaf #28;
+- every recorded paid or refused claim;
+- the operator's QoreSign hybrid signature on the dashboard snapshot.
+
+Prefer an AI agent? [docs/AUDIT_WITH_AI.md](docs/AUDIT_WITH_AI.md) points it at QoreChain's MCP server (`.mcp.json`).
+
 **Honest limits:**
 - The Groth16 trusted setup is single-party (demo only).
 - The EVM contract can't read rollup state, so the watchtower checks that a paid leaf is in a finalised batch.
@@ -112,6 +126,9 @@ The tests assert that the engine flags exactly the planted anomalies, each throu
 QoreChain kits:
 - [QoreChain RDK](https://github.com/qorechain/qorechain-rdk) (`@qorechain/rdk`): the rollup, batches, fraud proofs, withdrawals, settlement receipts and ML-KEM envelopes. The `rollup/` folder starts from the `create-qorechain-rollup` custom-rollup template.
 - [QoreChain SDK](https://github.com/QoreChain) (`@qorechain/sdk`, `@qorechain/evm`): unified EVM accounts, ML-DSA-87 key registration, EVM authorisation windows and the `pqcVerify` precompile interface.
+- [qorechain-pqc](https://github.com/qorechain/qorechain-pqc) (`@qorechain/pqc`): `npm run verify` re-checks every station leaf's ML-DSA-87 signature with QoreChain's own implementation, independently of the code that signed it.
+- [QoreSign](https://github.com/qorechain/qoresign) (`@qorechain/qoresign`): the operator hybrid-signs (secp256k1 + ML-DSA-87) each dashboard snapshot, and `npm run verify` checks it against the key registered on chain.
+- [QoreChain MCP](https://github.com/qorechain/qorechain-mcp) (`@qorechain/mcp`): `.mcp.json` lets an auditor's AI agent read our transactions and contracts directly from the chain.
 
 Open-source libraries:
 - [@noble/post-quantum](https://github.com/paulmillr/noble-post-quantum): ML-DSA-87 and ML-KEM in TypeScript.

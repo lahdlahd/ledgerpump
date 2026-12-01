@@ -1,0 +1,28 @@
+[
+  {
+    "tx": "2A04FBAF9007382C8605425BAF2D1F439237EBAB80896820C093E92CD821CEC9",
+    "packetSequence": "25",
+    "sender": "qor1n93a8mz6vdjhre7f8ehs2fdugxvqjpcu77k8zn",
+    "receiver": "osmo1n93a8mz6vdjhre7f8ehs2fdugxvqjpcuzwj5pr",
+    "amountUqor": "100000",
+    "srcChannel": "channel-1",
+    "dstChain": "osmo-test-5",
+    "dstChannel": "channel-11870",
+    "ibcDenom": "ibc/70F00E86F81739A7D73DD38FB62C3654CDC27A4B4236EB4772A3845A13CE953F",
+    "delivered": true,
+    "at": "2026-12-01T19:35:27.259Z"
+  },
+  {
+    "tx": "11F31DAFE223672AE1D13983695EA20D2BB74A910DA9B75EB0E98463001BF1D6",
+    "packetSequence": "26",
+    "sender": "qor1n93a8mz6vdjhre7f8ehs2fdugxvqjpcu77k8zn",
+    "receiver": "osmo1n93a8mz6vdjhre7f8ehs2fdugxvqjpcuzwj5pr",
+    "amountUqor": "100000",
+    "srcChannel": "channel-1",
+    "dstChain": "osmo-test-5",
+    "dstChannel": "channel-11870",
+    "ibcDenom": "ibc/70F00E86F81739A7D73DD38FB62C3654CDC27A4B4236EB4772A3845A13CE953F",
+    "delivered": true,
+    "at": "2026-12-01T19:36:42.122Z"
+  }
+]

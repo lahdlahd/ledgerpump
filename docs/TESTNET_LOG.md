@@ -102,3 +102,21 @@ The claim script reads the signed leaf back from the rollup inbox on chain (chec
 | 2026-11-23 | Batch 4 **finalised** after the 1-hour challenge window. Settlement receipt `rollup/receipts/batch-4.json` VALID (all six checks); receipts for batches 0–4 re-verified VALID against live chain state | read-only | — | ✅ |
 
 The leaf PayoutGateV3 paid against (#28) is in a finalised batch. The contract can't read rollup state itself, so this inclusion check is done off-chain by the watchtower and the receipt.
+
+## Settlement exit over IBC, and keyless verification (1 Dec)
+
+A payout the chain approved can leave QoreChain to wherever the station banks. The operator sent Hilltop's paid Nov 3 day (paid by PayoutGateV3, tx `0x5cbc9efc…`) to Osmosis testnet over QoreChain's IBC transfer channel. The transfer is hybrid-signed (secp256k1 + ML-DSA-87). The receiver is the operator's own `osmo1` address (same mnemonic), standing in for the station's account on Osmosis in this demo.
+
+| Date (UTC) | Step | Tx hash | Result |
+|---|---|---|---|
+| 2026-12-01 | IBC transfer, 0.1 QOR, `channel-1` (qorechain-diana) → `channel-11870` (osmo-test-5), packet 25, receiver `osmo1n93a8mz6vdjhre7f8ehs2fdugxvqjpcuzwj5pr` | `2A04FBAF9007382C8605425BAF2D1F439237EBAB80896820C093E92CD821CEC9` | ✅ delivered and acknowledged in 16 s; balance on Osmosis 100000 `ibc/70F00E86F817…` |
+| 2026-12-01 | Same transfer run a second time, packet 26 | `11F31DAFE223672AE1D13983695EA20D2BB74A910DA9B75EB0E98463001BF1D6` | ✅ delivered in 16 s; balance 200000 `ibc/70F00E86F817…` |
+
+Relaying was done by a relayer already serving `channel-1`, not by us. The run log is in `rollup/state/ibc-exits.json`.
+
+**Keyless verification (`npm run verify`, 1 Dec):** all 17 checks passed, re-read from qorechain-diana with no keys:
+- 5 batches finalised, each settlement receipt 6/6;
+- 11/11 report-leaf signatures valid, verified with `@qorechain/pqc`;
+- PayoutGateV3 paid HLT-AKR-01 Nov 3 against the report in rollup leaf #28;
+- all 6 recorded paid and refused claims match their on-chain outcome;
+- the dashboard snapshot is unchanged and signed by the operator with QoreSign (hybrid), checked against the chain's registered ML-DSA-87 key.

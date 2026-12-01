@@ -42,6 +42,7 @@ A proof over different figures, a forged signature, a leaf edited after signing,
 | ❌ **Refused:** one byte of the station's ML-DSA-87 signature forged (`BadStationSignature`) | `0xdd2b65fa1c5feec0ec63684a947ea65c9217be4229b8b6cf2761c61bc437e099` |
 | ⚔️ **Slashed:** we forged a state root against our own rollup. An independent challenger (Wicketgate's watcher W1) proved it wrong within 12 s, and 1,000 QOR was slashed | `C93AB320110D41FFB5FC448195B05A5CD4803223FD0CB3C8224E4B7B3BFFA660` |
 | ✅ **Withdrawn:** 3 QOR to the main chain with a Merkle proof, paid only for reconciled days | `CA9CE5776BAF105EFBBD4D6C0B6588BFEC4623A3A9ABB13780CB84842FB05195` |
+| 🌐 **Exited over IBC:** a paid day sent on to Osmosis testnet (hybrid-signed, `channel-1`), delivered in 16 s | `2A04FBAF9007382C8605425BAF2D1F439237EBAB80896820C093E92CD821CEC9` |
 
 The full log of every transaction, with blocks and context, is in [docs/TESTNET_LOG.md](docs/TESTNET_LOG.md). Limits and threats are in [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md).
 

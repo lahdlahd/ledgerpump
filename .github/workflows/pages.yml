@@ -1,6 +1,7 @@
 name: Publish dashboard
 
-# Publishes the public dashboard (dashboard/index.html + data/public.json) to
+# Publishes the public dashboard (dashboard/index.html + data/public.json and its
+# QoreSign signature, data/public.sig.json) to
 # GitHub Pages on every push that changes it. The owner view (data/owner.json)
 # is git-ignored and never published.
 on:
@@ -31,6 +32,7 @@ jobs:
           mkdir -p _site/data
           cp dashboard/index.html _site/
           cp dashboard/data/public.json _site/data/
+          if [ -f dashboard/data/public.sig.json ]; then cp dashboard/data/public.sig.json _site/data/; fi
           test ! -e _site/data/owner.json
       - uses: actions/upload-pages-artifact@v3
         with:
